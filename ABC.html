@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Calculator ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff1e56;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>❤️ Love Calculator ❤️</h1>
+    <input type="text" id="yourName" placeholder="Enter your name">
+    <input type="text" id="partnerName" placeholder="Enter partner name">
+    <button id="calculateBtn">Calculate Love 💞</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('calculateBtn');
+    const result = document.getElementById('result');
+
+    btn.addEventListener('click', () => {
+      const yourName = document.getElementById('yourName').value.trim();
+      const partnerName = document.getElementById('partnerName').value.trim();
+
+      if (yourName === '' || partnerName === '') {
+        alert('Please enter both names 💬');
+        return;
+      }
+
+      const loveScore = Math.floor(Math.random() * 100) + 1;
+      result.style.display = 'block';
+      result.textContent = `${yourName} ❤️ ${partnerName} = ${loveScore}% Love!`;
+
+      // Add emoji depending on score
+      if (loveScore > 80) result.textContent += ' 💖 Perfect Match!';
+      else if (loveScore > 50) result.textContent += ' 💕 Pretty Good!';
+      else result.textContent += ' 💔 Needs some work!';
+    });
+  </script>
+
+</body>
+</html>
